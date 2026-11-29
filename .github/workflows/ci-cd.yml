@@ -35,7 +35,7 @@ jobs:
 
       - name: Rebuild and restart ms-goldenoddjobs-solicitudes
         working-directory: /home/ec2-user/golden-oddjobs/ms-goldenoddjobs-usuarios/infra
-        run: docker-compose up -d --build ms-goldenoddjobs-solicitudes
+        run: docker-compose up -d --build --force-recreate --no-deps ms-goldenoddjobs-solicitudes
 
       - name: Wait until the service has started
         working-directory: /home/ec2-user/golden-oddjobs/ms-goldenoddjobs-usuarios/infra
