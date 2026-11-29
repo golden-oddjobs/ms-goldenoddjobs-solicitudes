@@ -14,6 +14,12 @@ class AppRequestStatusTest {
     }
 
     @Test
+    void knowsThePaidStatusWrittenByTheUnlockLambda() {
+        assertEquals("PAGADA", AppRequestStatus.PAID.getValue());
+        assertEquals(AppRequestStatus.PAID, AppRequestStatus.fromValue("PAGADA"));
+    }
+
+    @Test
     void converterMapsBetweenEnumAndColumnValue() {
         AppRequestStatusConverter converter = new AppRequestStatusConverter();
         assertEquals("PUBLICADA", converter.convertToDatabaseColumn(AppRequestStatus.PUBLISHED));

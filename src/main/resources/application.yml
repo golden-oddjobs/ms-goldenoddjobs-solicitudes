@@ -1,5 +1,8 @@
 server:
   port: 8081
+  error:
+    # Return the reason of a 402/403/409 (e.g. "Debes pagar la solicitud...") so the front can show it.
+    include-message: always
 
 spring:
   datasource:
@@ -12,6 +15,14 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: 1
+      properties:
+        max.block.ms: 3000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
   security:
     oauth2:
       resourceserver:
@@ -23,3 +34,9 @@ cognito:
 
 gateway:
   api-secret: ${API_SECRET}
+
+# Kafka producer: operation events for the audit log (topic "operaciones").
+# Short timeouts so a Kafka outage delays a request by at most a few seconds.
+events:
+  enabled: ${EVENTS_ENABLED:false}
+  topic: operaciones

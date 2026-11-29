@@ -42,10 +42,12 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .addFilterBefore(new ApiSecretFilter(apiSecret), BearerTokenAuthenticationFilter.class)
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/solicitudes/*/postulaciones").hasRole("DESARROLLADOR")
-                .requestMatchers("/api/solicitudes/disponibles").hasRole("DESARROLLADOR")
+                // Developer routes first: "/api/solicitudes/*" below would also match them.
+                .requestMatchers("/api/solicitudes/disponibles", "/api/solicitudes/asignadas",
+                        "/api/solicitudes/*/aceptar", "/api/solicitudes/*/entregar").hasRole("DESARROLLADOR")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .requestMatchers("/api/solicitudes").hasRole("SOLICITANTE")
+                .requestMatchers("/api/solicitudes", "/api/solicitudes/mias",
+                        "/api/solicitudes/*", "/api/solicitudes/*/descarga").hasRole("SOLICITANTE")
                 .anyRequest().authenticated()
             )
             .oauth2ResourceServer(oauth2 -> oauth2

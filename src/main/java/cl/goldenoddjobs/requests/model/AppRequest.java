@@ -28,6 +28,10 @@ public class AppRequest {
     @Column(name = "solicitante_sub")
     private String requesterSub;
 
+    @JsonProperty("desarrolladorSub")
+    @Column(name = "desarrollador_sub")
+    private String developerSub;
+
     @JsonProperty("estado")
     @Convert(converter = AppRequestStatusConverter.class)
     @Column(name = "estado")
@@ -36,6 +40,18 @@ public class AppRequest {
     @JsonProperty("creadaEn")
     @Column(name = "creada_en")
     private Instant createdAt;
+
+    @JsonProperty("aceptadaEn")
+    @Column(name = "aceptada_en")
+    private Instant acceptedAt;
+
+    @JsonProperty("entregadaEn")
+    @Column(name = "entregada_en")
+    private Instant deliveredAt;
+
+    @JsonProperty("pagadaEn")
+    @Column(name = "pagada_en")
+    private Instant paidAt;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -47,8 +63,16 @@ public class AppRequest {
     public void setAppType(String appType) { this.appType = appType; }
     public String getRequesterSub() { return requesterSub; }
     public void setRequesterSub(String requesterSub) { this.requesterSub = requesterSub; }
+    public String getDeveloperSub() { return developerSub; }
+    public void setDeveloperSub(String developerSub) { this.developerSub = developerSub; }
     public AppRequestStatus getStatus() { return status; }
     public void setStatus(AppRequestStatus status) { this.status = status; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+    public Instant getAcceptedAt() { return acceptedAt; }
+    public void setAcceptedAt(Instant acceptedAt) { this.acceptedAt = acceptedAt; }
+    public Instant getDeliveredAt() { return deliveredAt; }
+    public void setDeliveredAt(Instant deliveredAt) { this.deliveredAt = deliveredAt; }
+    public Instant getPaidAt() { return paidAt; }
+    public void setPaidAt(Instant paidAt) { this.paidAt = paidAt; }
 }

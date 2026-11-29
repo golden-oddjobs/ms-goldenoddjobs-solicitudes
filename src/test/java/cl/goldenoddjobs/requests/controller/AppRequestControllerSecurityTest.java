@@ -1,7 +1,6 @@
 package cl.goldenoddjobs.requests.controller;
 
 import cl.goldenoddjobs.requests.model.AppRequest;
-import cl.goldenoddjobs.requests.model.Proposal;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -13,27 +12,31 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class AppRequestControllerSecurityTest {
 
-    private String ruleOf(Method method) {
+    private String ruleOf(String name, Class<?>... parameterTypes) throws NoSuchMethodException {
+        Method method = AppRequestController.class.getMethod(name, parameterTypes);
         PreAuthorize rule = method.getAnnotation(PreAuthorize.class);
-        assertNotNull(rule, method.getName() + " must be protected with @PreAuthorize");
+        assertNotNull(rule, name + " must be protected with @PreAuthorize");
         return rule.value();
     }
 
     @Test
-    void onlyRequestersCanCreateRequests() throws Exception {
-        Method method = AppRequestController.class.getMethod("createRequest", AppRequest.class, Jwt.class);
-        assertEquals("hasRole('SOLICITANTE')", ruleOf(method));
+    void requesterEndpointsAreOnlyForSolicitante() throws Exception {
+        assertEquals("hasRole('SOLICITANTE')", ruleOf("createRequest", AppRequest.class, Jwt.class));
+        assertEquals("hasRole('SOLICITANTE')", ruleOf("listMine", Jwt.class));
+        assertEquals("hasRole('SOLICITANTE')", ruleOf("getMine", Long.class, Jwt.class));
+        assertEquals("hasRole('SOLICITANTE')", ruleOf("download", Long.class, Jwt.class));
     }
 
     @Test
-    void onlyDevelopersCanListAvailableRequestsAndSubmitProposals() throws Exception {
-        assertEquals("hasRole('DESARROLLADOR')", ruleOf(AppRequestController.class.getMethod("listAvailable")));
-        assertEquals("hasRole('DESARROLLADOR')",
-                ruleOf(AppRequestController.class.getMethod("submitProposal", Long.class, Proposal.class, Jwt.class)));
+    void developerEndpointsAreOnlyForDesarrollador() throws Exception {
+        assertEquals("hasRole('DESARROLLADOR')", ruleOf("listAvailable"));
+        assertEquals("hasRole('DESARROLLADOR')", ruleOf("listAssigned", Jwt.class));
+        assertEquals("hasRole('DESARROLLADOR')", ruleOf("accept", Long.class, Jwt.class));
+        assertEquals("hasRole('DESARROLLADOR')", ruleOf("deliver", Long.class, Jwt.class));
     }
 
     @Test
     void onlyAdminsCanListEveryRequest() throws Exception {
-        assertEquals("hasRole('ADMIN')", ruleOf(AppRequestController.class.getMethod("listAll")));
+        assertEquals("hasRole('ADMIN')", ruleOf("listAll"));
     }
 }
